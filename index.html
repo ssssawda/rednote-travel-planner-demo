@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<title>从种草到决策：小红书旅行行程生成器设计</title>
+
+<style>
+body {
+  margin: 0;
+  font-family: -apple-system;
+  background: #f5f5f5;
+}
+
+.header {
+  background: #ff2e4d;
+  color: white;
+  padding: 15px;
+  text-align: center;
+  font-weight: bold;
+}
+
+.container {
+  padding: 15px;
+}
+
+.card {
+  background: white;
+  padding: 12px;
+  margin-bottom: 10px;
+  border-radius: 12px;
+  cursor: grab;
+}
+
+.time {
+  font-size: 12px;
+  color: gray;
+}
+
+.note {
+  font-size: 12px;
+  color: #999;
+  margin-top: 4px;
+}
+
+.button {
+  background: #ff2e4d;
+  color: white;
+  padding: 12px;
+  text-align: center;
+  border-radius: 10px;
+  margin-top: 15px;
+  cursor: pointer;
+}
+
+.day-tabs {
+  display: flex;
+  overflow-x: auto;
+  margin-top: 15px;
+}
+
+.tab {
+  padding: 8px 12px;
+  background: #eee;
+  border-radius: 20px;
+  margin-right: 8px;
+  cursor: pointer;
+}
+
+.tab.active {
+  background: #ff2e4d;
+  color: white;
+}
+
+.plan {
+  display: none;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="header">
+从种草到决策：小红书旅行行程生成器设计
+</div>
+
+<div class="container">
+
+<h3>📌 我的种草</h3>
+
+<a href="https://www.xiaohongshu.com/search_result?keyword=海洪湿地公园" target="_blank">
+  <div class="card">🌿 海洪湿地公园</div>
+</a>
+
+<a href="https://www.xiaohongshu.com/search_result?keyword=斗南花市" target="_blank">
+  <div class="card">🌸 斗南花市</div>
+</a>
+
+<a href="https://www.xiaohongshu.com/search_result?keyword=昆明老街" target="_blank">
+  <div class="card">🏮 昆明老街</div>
+</a>
+
+<a href="https://www.xiaohongshu.com/search_result?keyword=洱海环湖" target="_blank">
+  <div class="card">🏔️ 洱海环湖</div>
+</a>
+
+<a href="https://www.xiaohongshu.com/search_result?keyword=丽江古城" target="_blank">
+  <div class="card">🏯 丽江古城</div>
+</a>
+
+<a href="https://www.xiaohongshu.com/search_result?keyword=玉龙雪山" target="_blank">
+  <div class="card">❄️ 玉龙雪山</div>
+</a>
+
+<div class="button" onclick="generatePlan()">✨ 生成我的云南行程</div>
+
+<div id="planSection" style="display:none;">
+
+<div class="day-tabs">
+  <div class="tab active" onclick="showDay(1)">Day1</div>
+  <div class="tab" onclick="showDay(2)">Day2</div>
+  <div class="tab" onclick="showDay(3)">Day3</div>
+  <div class="tab" onclick="showDay(4)">Day4</div>
+  <div class="tab" onclick="showDay(5)">Day5</div>
+</div>
+
+<!-- Day1 -->
+<div id="day1" class="plan" style="display:block;">
+<div id="sortable1">
+
+<div class="card" draggable="true">
+<div class="time">09:45-15:15</div>
+qxy休整 + 接机
+<div class="note">准备喂海鸥面包+零食</div>
+</div>
+
+<div class="card" draggable="true">
+<div class="time">16:45-18:30</div>
+海洪湿地公园（划船+喂海鸥）
+<div class="note">划船90/h 提前准备面包</div>
+</div>
+
+<div class="card" draggable="true">
+<div class="time">18:50-19:20</div>
+斗南花市买花拍照
+<div class="note">花便宜但不建议买太多</div>
+</div>
+
+<div class="card" draggable="true">
+<div class="time">20:10-21:30</div>
+昆明老街逛吃
+<div class="note">打卡纸片楼！</div>
+</div>
+
+</div>
+<div class="card">💰 Day1预算：¥237</div>
+</div>
+
+<!-- Day2 -->
+<div id="day2" class="plan">
+<div id="sortable2">
+
+<div class="card" draggable="true">
+<div class="time">08:30-10:00</div>
+海埂大坝拍海鸥
+<div class="note">白衣+墨镜更出片</div>
+</div>
+
+<div class="card" draggable="true">
+<div class="time">10:00-11:00</div>
+滇池索道
+<div class="note">俯瞰滇池超美</div>
+</div>
+
+<div class="card" draggable="true">
+<div class="time">13:14-15:29</div>
+昆明 → 大理（动车）
+</div>
+
+<div class="card" draggable="true">
+<div class="time">16:20-18:30</div>
+才村骑行 + 海边日落
+</div>
+
+<div class="card" draggable="true">
+<div class="time">18:30-21:00</div>
+大理古城逛吃
+</div>
+
+</div>
+<div class="card">💰 Day2预算：¥331</div>
+</div>
+
+<!-- Day3 -->
+<div id="day3" class="plan">
+<div id="sortable3">
+
+<div class="card" draggable="true">
+<div class="time">06:50-07:45</div>
+龙龛码头看日出
+</div>
+
+<div class="card" draggable="true">
+<div class="time">07:45-12:00</div>
+环洱海打卡（S湾+喜洲等）
+<div class="note">早点去避开人流</div>
+</div>
+
+<div class="card" draggable="true">
+<div class="time">12:00-13:00</div>
+双廊古镇午餐
+</div>
+
+<div class="card" draggable="true">
+<div class="time">13:00-17:00</div>
+小普陀+彩虹公路
+</div>
+
+</div>
+<div class="card">💰 Day3预算：¥334</div>
+</div>
+
+<!-- Day4 -->
+<div id="day4" class="plan">
+<div id="sortable4">
+
+<div class="card" draggable="true">
+<div class="time">10:30-13:30</div>
+大理 → 丽江
+</div>
+
+<div class="card" draggable="true">
+<div class="time">13:30-14:30</div>
+入住民宿 + 午饭
+</div>
+
+<div class="card" draggable="true">
+<div class="time">17:30-20:00</div>
+丽江古城逛吃
+</div>
+
+</div>
+<div class="card">💰 Day4预算：约¥200+</div>
+</div>
+
+<!-- Day5 -->
+<div id="day5" class="plan">
+<div id="sortable5">
+
+<div class="card" draggable="true">
+<div class="time">06:00-07:15</div>
+前往玉龙雪山
+</div>
+
+<div class="card" draggable="true">
+<div class="time">07:15-09:00</div>
+日照金山 + 登顶4680
+<div class="note">注意高反 慢慢爬</div>
+</div>
+
+<div class="card" draggable="true">
+<div class="time">10:30-13:00</div>
+蓝月谷拍照
+</div>
+
+<div class="card" draggable="true">
+<div class="time">14:00-16:30</div>
+云杉坪
+</div>
+
+<div class="card" draggable="true">
+<div class="time">17:30-20:00</div>
+丽江古城逛吃
+</div>
+
+</div>
+<div class="card">💰 Day5预算：约¥600</div>
+</div>
+
+<div class="button" onclick="optimizeRoute()">🧠 AI优化路线</div>
+
+</div>
+
+</div>
+
+<script>
+
+function generatePlan() {
+  document.getElementById("planSection").style.display = "block";
+}
+
+function showDay(day) {
+  for (let i = 1; i <= 5; i++) {
+    document.getElementById("day" + i).style.display = "none";
+  }
+  document.getElementById("day" + day).style.display = "block";
+
+  let tabs = document.getElementsByClassName("tab");
+  for (let i = 0; i < tabs.length; i++) {
+    tabs[i].classList.remove("active");
+  }
+  tabs[day - 1].classList.add("active");
+}
+
+let dragged;
+
+document.addEventListener("dragstart", e => dragged = e.target);
+document.addEventListener("dragover", e => e.preventDefault());
+document.addEventListener("drop", e => {
+  e.preventDefault();
+  if (e.target.classList.contains("card")) {
+    e.target.parentNode.insertBefore(dragged, e.target);
+  }
+});
+
+function optimizeRoute() {
+  alert("已结合时间/距离/热门程度优化行程 ✨");
+}
+
+</script>
+
+</body>
+</html>
